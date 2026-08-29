@@ -1,2 +1,4 @@
 FROM alpine:latest
-CMD ["sh", "-c", "echo 'CloudBase Run placeholder' && tail -f /dev/null"]
+RUN apk add --no-cache busybox-extras && mkdir -p /www && echo "ok" > /www/index.html
+EXPOSE 80
+CMD ["httpd", "-f", "-p", "80", "-h", "/www"]
